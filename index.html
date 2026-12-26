@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touret Digital | Parlez-nous de votre projet</title>
+<meta name="description" content="Agence digitale à Abidjan. Décrivez votre besoin, nous vous recontactons.">
+<style>
+:root{--fond:#0f4c5c;--carte:#fff;--texte:#14262b;--doux:#587078;--trait:#c5d4d8;--action:#ffb000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1rem}
+header{color:#fff;margin-bottom:1.5rem}
+h1{font-size:2rem;line-height:1.15;margin:.5rem 0}
+section{background:var(--carte);border-radius:1rem;padding:1.25rem}
+label{display:block;font-weight:600;margin-bottom:1rem}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem;font:inherit;font-weight:400;border:1px solid var(--trait);border-radius:.5rem}
+:focus-visible{outline:3px solid var(--action);outline-offset:1px}
+button{width:100%;padding:.9rem;border:0;border-radius:.5rem;background:var(--action);color:var(--texte);font:700 1.05rem system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+small{display:block;color:var(--doux);margin-top:.75rem}
+.piege{position:absolute;left:-9999px}
+#erreur{color:#a3231b;font-weight:600}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong>Touret Digital, Abidjan</strong>
+<h1>Parlez-nous de votre projet</h1>
+<p>Laissez vos coordonnées, nous vous recontactons.</p>
+</header>
+
+<section>
+<form id="form" novalidate>
+<input type="hidden" name="projet" value="Touret Digital">
+<input type="hidden" name="statut" value="Nouveau">
+<label>Nom *<input name="nom" autocomplete="name" maxlength="80" required></label>
+<label>Entreprise<input name="entreprise" autocomplete="organization" maxlength="100"></label>
+<label>Téléphone / WhatsApp *<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="07 00 00 00 00" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+<label>Votre besoin *<textarea name="besoin" rows="4" maxlength="1000" required></textarea></label>
+<div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="piege_x7" tabindex="-1" autocomplete="off"></label></div>
+<p id="erreur" role="alert"></p>
+<button>Envoyer ma demande</button>
+<small>* Obligatoire. Vos informations servent uniquement à vous recontacter.</small>
+</form>
+<div id="merci" hidden tabindex="-1">
+<h2>Demande envoyée, merci !</h2>
+<p>Nous vous recontactons très vite au numéro indiqué.</p>
+</div>
+</section>
+</main>
+
+<script>
+const WEBHOOK = "https://hook.eu1.make.com/yfdy5i7xzxlmtiwqv5h9s09ey4vr6jfe";
+const form = document.getElementById("form");
+const erreur = document.getElementById("erreur");
+const bouton = form.querySelector("button");
+
+function merci() {
+  form.hidden = true;
+  const bloc = document.getElementById("merci");
+  bloc.hidden = false;
+  bloc.focus();
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  erreur.textContent = "";
+  const lire = (n) => form.elements[n].value.replace(/[<>]/g, "").trim();
+
+  if (lire("piege_x7")) return merci(); // robot : rien n'est envoyé
+
+  const telephone = lire("telephone").replace(/[\s().-]/g, "");
+  const email = lire("email");
+  if (lire("nom").length < 2) return (erreur.textContent = "Indiquez votre nom.");
+  if (!/^\+?\d{8,15}$/.test(telephone)) return (erreur.textContent = "Vérifiez votre numéro (8 à 15 chiffres, + accepté).");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (erreur.textContent = "Vérifiez votre adresse email.");
+  if (lire("besoin").length < 5) return (erreur.textContent = "Décrivez votre besoin en quelques mots.");
+
+  const donnees = new URLSearchParams({
+    nom: lire("nom"),
+    entreprise: lire("entreprise"),
+    telephone, // toujours du texte : le 0 et le + sont conservés
+    email,
+    besoin: lire("besoin"),
+    statut: lire("statut"),
+    projet: lire("projet")
+  });
+
+  bouton.disabled = true;
+  bouton.textContent = "Envoi en cours…";
+  try {
+    const reponse = await fetch(WEBHOOK, { method: "POST", body: donnees });
+    if (!reponse.ok) throw new Error(reponse.status);
+    merci();
+  } catch {
+    erreur.textContent = "L’envoi n’a pas pu être confirmé. Réessayez dans un instant.";
+    bouton.disabled = false;
+    bouton.textContent = "Envoyer ma demande";
+  }
+});
+</script>
+</body>
+</html>
