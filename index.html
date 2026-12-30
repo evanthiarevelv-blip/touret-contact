@@ -3,105 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Touret Digital | Parlez-nous de votre projet</title>
-<meta name="description" content="Agence digitale à Abidjan. Décrivez votre besoin, nous vous recontactons.">
+<meta name="description" content="Informations de sécurité pour les personnes confrontées à une arnaque ou à un chantage en ligne.">
+<title>SOS Arnaque IA | Informations de sécurité</title>
 <style>
-:root{--fond:#0f4c5c;--carte:#fff;--texte:#14262b;--doux:#587078;--trait:#c5d4d8;--action:#ffb000}
+:root{--fond:#0f4c5c;--carte:#fff;--texte:#14262b;--doux:#425d64;--alerte:#fff2d6;--trait:#c5d4d8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:2rem 1rem}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:2rem 1rem}
 header{color:#fff;margin-bottom:1.5rem}
 h1{font-size:2rem;line-height:1.15;margin:.5rem 0}
-section{background:var(--carte);border-radius:1rem;padding:1.25rem}
-label{display:block;font-weight:600;margin-bottom:1rem}
-input,textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem;font:inherit;font-weight:400;border:1px solid var(--trait);border-radius:.5rem}
-:focus-visible{outline:3px solid var(--action);outline-offset:1px}
-button{width:100%;padding:.9rem;border:0;border-radius:.5rem;background:var(--action);color:var(--texte);font:700 1.05rem system-ui,sans-serif;cursor:pointer}
-button:disabled{opacity:.6}
-small{display:block;color:var(--doux);margin-top:.75rem}
-.piege{position:absolute;left:-9999px}
-#erreur{color:#a3231b;font-weight:600}
-[hidden]{display:none}
+section{background:var(--carte);border-radius:1rem;padding:1.25rem;margin:1rem 0}
+.urgent{background:var(--alerte);border-left:.35rem solid #a85c00}
+h2{font-size:1.2rem;margin:.1rem 0 .6rem}
+p,ul{margin:.5rem 0}
+li{margin:.5rem 0}
+small{display:block;color:var(--doux);margin-top:1rem}
 </style>
 </head>
 <body>
 <main>
 <header>
-<strong>Touret Digital, Abidjan</strong>
-<h1>Parlez-nous de votre projet</h1>
-<p>Laissez vos coordonnées, nous vous recontactons.</p>
+<strong>SOS Arnaque IA</strong>
+<h1>Vous subissez un chantage ou une arnaque en cours ?</h1>
+<p>Votre sécurité passe avant toute démarche en ligne.</p>
 </header>
 
-<section>
-<form id="form" novalidate>
-<input type="hidden" name="projet" value="Touret Digital">
-<input type="hidden" name="statut" value="Nouveau">
-<label>Nom *<input name="nom" autocomplete="name" maxlength="80" required></label>
-<label>Entreprise<input name="entreprise" autocomplete="organization" maxlength="100"></label>
-<label>Téléphone / WhatsApp *<input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="07 00 00 00 00" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
-<label>Votre besoin *<textarea name="besoin" rows="4" maxlength="1000" required></textarea></label>
-<div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="piege_x7" tabindex="-1" autocomplete="off"></label></div>
-<p id="erreur" role="alert"></p>
-<button>Envoyer ma demande</button>
-<small>* Obligatoire. Vos informations servent uniquement à vous recontacter.</small>
-</form>
-<div id="merci" hidden tabindex="-1">
-<h2>Demande envoyée, merci !</h2>
-<p>Nous vous recontactons très vite au numéro indiqué.</p>
-</div>
+<section class="urgent" aria-labelledby="urgence">
+<h2 id="urgence">Danger immédiat</h2>
+<p>Si vous êtes en danger physique ou menacé, mettez-vous en sécurité et contactez les services d’urgence de votre pays. Ne restez pas seul : prévenez une personne de confiance.</p>
+</section>
+
+<section aria-labelledby="proteger">
+<h2 id="proteger">Protégez vos comptes et votre argent</h2>
+<ul>
+<li>Si un compte bancaire ou un moyen de paiement est concerné, appelez votre banque avec le numéro inscrit sur votre carte ou dans son application officielle.</li>
+<li>Ne communiquez aucun mot de passe, code à usage unique ou code bancaire. Ne donnez pas accès à votre appareil et ne partagez pas votre écran.</li>
+<li>Conservez les messages et preuves utiles. Ne payez personne qui promet de récupérer vos fonds.</li>
+</ul>
+</section>
+
+<section aria-labelledby="service">
+<h2 id="service">À propos de SOS Arnaque IA</h2>
+<p>Le canal de contact de SOS Arnaque IA est en cours de sécurisation. Pour le moment, ce site ne collecte aucune coordonnée, ne prend aucune demande et ne traite aucun paiement.</p>
+<p>SOS Arnaque IA n’est ni un service d’urgence ni une autorité, et ne peut garantir une intervention ou la récupération de fonds.</p>
+<small>Ne transmettez jamais d’informations sensibles à un interlocuteur qui vous contacte de façon inattendue.</small>
 </section>
 </main>
-
-<script>
-const WEBHOOK = "https://hook.eu1.make.com/yfdy5i7xzxlmtiwqv5h9s09ey4vr6jfe";
-const form = document.getElementById("form");
-const erreur = document.getElementById("erreur");
-const bouton = form.querySelector("button");
-
-function merci() {
-  form.hidden = true;
-  const bloc = document.getElementById("merci");
-  bloc.hidden = false;
-  bloc.focus();
-}
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  erreur.textContent = "";
-  const lire = (n) => form.elements[n].value.replace(/[<>]/g, "").trim();
-
-  if (lire("piege_x7")) return merci(); // robot : rien n'est envoyé
-
-  const telephone = lire("telephone").replace(/[\s().-]/g, "");
-  const email = lire("email");
-  if (lire("nom").length < 2) return (erreur.textContent = "Indiquez votre nom.");
-  if (!/^\+?\d{8,15}$/.test(telephone)) return (erreur.textContent = "Vérifiez votre numéro (8 à 15 chiffres, + accepté).");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (erreur.textContent = "Vérifiez votre adresse email.");
-  if (lire("besoin").length < 5) return (erreur.textContent = "Décrivez votre besoin en quelques mots.");
-
-  const donnees = new URLSearchParams({
-    nom: lire("nom"),
-    entreprise: lire("entreprise"),
-    telephone, // toujours du texte : le 0 et le + sont conservés
-    email,
-    besoin: lire("besoin"),
-    statut: lire("statut"),
-    projet: lire("projet")
-  });
-
-  bouton.disabled = true;
-  bouton.textContent = "Envoi en cours…";
-  try {
-    const reponse = await fetch(WEBHOOK, { method: "POST", body: donnees });
-    if (!reponse.ok) throw new Error(reponse.status);
-    merci();
-  } catch {
-    erreur.textContent = "L’envoi n’a pas pu être confirmé. Réessayez dans un instant.";
-    bouton.disabled = false;
-    bouton.textContent = "Envoyer ma demande";
-  }
-});
-</script>
 </body>
 </html>
